@@ -1,0 +1,188 @@
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&display=swap");
+
+:root {
+  --bg: #f6f8fb;
+  --card: #fff;
+  --accent: #2563eb;
+  --muted: #6b7280;
+}
+* {
+  box-sizing: border-box;
+  font-family: "Unbounded", sans-serif;
+   font-optical-sizing: auto;
+  /* font-weight: 400; */
+  font-style: small-caps;
+}
+body {
+  font-family: Inter, system-ui, Arial;
+  background: var(--bg);
+  margin: 0;
+  color: #111;
+}
+.container {
+  margin: 28px auto;
+  padding: 20px;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+h1 {
+  font-size: 20px;
+  margin: 0;
+}
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.06);
+}
+.cols {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 16px;
+}
+.section-title {
+  font-weight: 600;
+  margin: 8px 0;
+  color: var(--muted);
+}
+label {
+  display: block;
+  font-size: 13px;
+  margin: 8px 0 4px;
+}
+input[type="text"],
+input[type="time"],
+select,
+input[type="date"] {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+button {
+  background: var(--accent);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 0;
+  cursor: pointer;
+}
+button.secondary {
+  background: #e5e7eb;
+  color: #111;
+}
+.small {
+  font-size: 13px;
+}
+.list {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.pill {
+  display: inline-block;
+  padding: 6px 10px;
+  background: #f3f4f6;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #374151;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+th,
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #f3f4f6;
+  text-align: left;
+}
+th {
+  font-size: 13px;
+  color: var(--muted);
+}
+td .meta {
+  font-size: 13px;
+  color: #374151;
+}
+
+.actions button {
+  transition: 0.4s;
+}
+
+.actions button:hover {
+  background: #ef4444;
+  color: white;
+}
+
+.row {
+  justify-content: space-between;
+}
+
+.row input {
+  padding: 5px;
+  width: 100%;
+  cursor: pointer;
+  outline: none;
+}
+
+@media (max-width: 880px) {
+  .cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.search-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.muted {
+  color: var(--muted);
+}
+.toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.small-muted {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+}
+.btn-danger {
+  background: #ef4444;
+}
+.topbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+footer {
+  margin-top: 18px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}

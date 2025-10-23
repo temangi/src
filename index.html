@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Расписание занятий — АИС</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Автоматизированная информационная система — Расписание занятий</h1>
+      </header>
+
+      <div class="cols">
+        <div class="card">
+          <div class="section">
+            <div class="section-title">Управление справочниками</div>
+
+            <label>Добавить группу</label>
+            <div class="row">
+              <input id="inpGroup" placeholder="напр. ИС-31" />
+              <button id="btnAddGroup">Добавить</button>
+            </div>
+
+            <div class="list" id="groupsList"></div>
+
+            <hr
+              style="
+                margin: 12px 0;
+                border: none;
+                border-top: 1px solid #f3f4f6;
+              "
+            />
+
+            <label>Добавить преподавателя</label>
+            <div class="row">
+              <input id="inpTeacher" placeholder="ФИО преподавателя" />
+              <button id="btnAddTeacher">Добавить</button>
+            </div>
+            <div class="list" id="teachersList"></div>
+
+            <hr
+              style="
+                margin: 12px 0;
+                border: none;
+                border-top: 1px solid #f3f4f6;
+              "
+            />
+
+            <div class="section-title">Добавить занятие</div>
+            <label>Предмет</label>
+            <input id="lessonSubject" placeholder="Например: Математика" />
+
+            <div style="display: flex; gap: 8px; margin-top: 8px">
+              <div style="flex: 1">
+                <label>Дата</label>
+                <input id="lessonDate" type="date" />
+              </div>
+              <div style="width: 130px">
+                <label>Время</label>
+                <input id="lessonTime" type="time" />
+              </div>
+            </div>
+
+            <label>Аудитория</label>
+            <input id="lessonRoom" placeholder="Например: 214" />
+
+            <div style="display: flex; gap: 8px; margin-top: 8px">
+              <div style="flex: 1">
+                <label>Группа</label>
+                <select id="lessonGroup"></select>
+              </div>
+              <div style="width: 140px">
+                <label>Неделя</label>
+                <select id="lessonWeek">
+                  <option value="all">все</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                </select>
+              </div>
+            </div>
+
+            <label>Преподаватель</label>
+            <select id="lessonTeacher"></select>
+
+            <label>Тип занятия</label>
+            <select id="lessonType">
+              <option value="лекция">Лекция</option>
+              <option value="практика">Практика</option>
+              <option value="семинар">Семинар</option>
+              <option value="лаборатория">Лаборатория</option>
+            </select>
+
+            <div style="display: flex; gap: 8px; margin-top: 12px">
+              <button id="btnAddLesson">Добавить занятие</button>
+              <button id="btnClearAll" class="secondary">Очистить всё</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                flex-wrap: wrap;
+              "
+            >
+              <div>
+                <div class="section-title">Просмотр и поиск занятий</div>
+                <div class="small-muted">
+                  Фильтруйте расписание по дате или выполняйте поиск по
+                  нескольким полям
+                </div>
+              </div>
+              <div class="controls">
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <label class="small-muted">Дата</label>
+                  <input id="viewDate" type="date" />
+                  <button id="btnToday" class="secondary">Сегодня</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="search-row">
+              <input id="filterSubject" placeholder="Поиск по предмету" />
+              <input id="filterTeacher" placeholder="По преподавателю" />
+              <select id="filterGroup">
+                <option value="">Все группы</option>
+              </select>
+              <input id="filterTime" placeholder="Время (HH:MM)" />
+              <select id="filterType">
+                <option value="">Все типы</option>
+                <option>лекция</option>
+                <option>практика</option>
+                <option>семинар</option>
+                <option>лаборатория</option>
+              </select>
+              <button id="btnSearch" class="secondary">Применить</button>
+              <button id="btnReset" class="secondary">Сбросить</button>
+            </div>
+
+            <div id="results" style="margin-top: 12px"></div>
+          </div>
+
+          <div class="card" style="margin-top: 12px">
+            <div class="section-title">Все занятия (сейчас)</div>
+            <div id="allLessonsWrap"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        Поддерживаются: добавление группы, преподавателя, занятия; просмотр по
+        дате; поиск по предмету, преподавателю, группе, времени, типу.
+      </footer>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
